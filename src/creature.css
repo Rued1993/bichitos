@@ -1,0 +1,24 @@
+.creature,.creature-img{width:100%;height:100%;display:block;overflow:visible}
+.creature-img{object-fit:contain;object-position:bottom;-webkit-user-drag:none}
+.creature .e-happy,.creature .e-sleep{display:none}
+.happy .e-open,.sleep .e-open{display:none}
+.happy .e-happy,.sleep .e-sleep{display:inline}
+.torso{transform-origin:100px 184px;animation:breathe 2.6s ease-in-out infinite}
+.tail{animation:wag 1.8s ease-in-out infinite}
+.ear{animation:ear 4s ease-in-out infinite}
+.wing{animation:wing 1.4s ease-in-out infinite}
+.e-open{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.float{animation:float 3s ease-in-out infinite}.f2{animation-delay:-1s}.f3{animation-delay:-2s}
+.walk .fl{animation:step .42s ease-in-out infinite}.walk .fr{animation:step .42s -.21s ease-in-out infinite}
+.walk .torso{animation:waddle .42s ease-in-out infinite alternate}
+.walk .creature-img{transform-origin:bottom;animation:waddle .42s ease-in-out infinite alternate}
+.sleep .torso{animation-duration:4.5s}.sleep .tail,.sleep .wing{animation:none}
+@keyframes breathe{50%{transform:scale(1.02,.975)}}
+@keyframes wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes ear{0%,86%,100%{transform:rotate(0)}92%{transform:rotate(9deg)}}
+@keyframes wing{50%{transform:rotate(12deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes step{50%{transform:translateY(-8px)}}
+@keyframes waddle{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.creature *,.creature-img{animation:none!important}}

@@ -1,0 +1,44 @@
+{
+  "name": "bichitos",
+  "productName": "Bichitos",
+  "version": "2.2.0",
+  "description": "Mascotas de escritorio que evolucionan y te ayudan con tareas, recordatorios y pomodoro",
+  "main": "main.js",
+  "author": "Bichitos",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "npm run build && electron-builder --win portable",
+    "build": "esbuild src3d/index.js --bundle --minify --format=iife --global-name=Pet3D --loader:.glb=binary --log-level=error --outfile=src/pet3d.js",
+    "prestart": "npm run build"
+  },
+  "build": {
+    "appId": "app.bichitos.escritorio",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "!src/**/*.map"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "artifactName": "Bichitos-${version}.${ext}"
+    },
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  }
+}

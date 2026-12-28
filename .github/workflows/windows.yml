@@ -1,0 +1,37 @@
+name: Crear el .exe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: exe
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Leer ventanas de Windows
+        run: node pruebas/windows.js
+      - run: npm run dist -- --publish never
+      - name: Abrir el .exe
+        shell: pwsh
+        run: ./pruebas/abrir.ps1
+      - name: Guardar en Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if gh release view "v$v" >/dev/null 2>&1; then
+            gh release upload "v$v" "dist/Bichitos-$v.exe" --clobber
+          else
+            gh release create "v$v" "dist/Bichitos-$v.exe" --target "$GITHUB_SHA" --title "Bichitos $v" --notes "Descarga Bichitos-$v.exe y ábrelo. No necesita instalación. No está firmado, por eso Windows puede mostrar un aviso."
+          fi

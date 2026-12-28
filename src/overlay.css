@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;user-select:none;font:14px/1.35 "Segoe UI",system-ui,sans-serif;color:#17302b}
+.pet,.house{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.pet{z-index:3}.house{z-index:1}
+.view{position:absolute;pointer-events:none}
+.view canvas{width:100%;height:100%;display:block}
+.pet:has(.menu:not([hidden])),.pet:has(.alert:not([hidden])){z-index:5}
+.sprite{position:absolute;cursor:grab;touch-action:none}
+.dragging .sprite{cursor:grabbing}
+.house .sprite{cursor:pointer}
+.evolving .view{animation:evolve 1.6s ease-in-out}
+@keyframes evolve{0%,100%{filter:none;transform:scale(1)}30%{filter:brightness(3) saturate(0);transform:scale(.88)}60%{filter:brightness(5) saturate(0);transform:scale(1.15)}}
+.bubble,.menu{position:absolute;left:0;transform:translateX(calc(-50% + var(--shift,0px)));background:#fff;border:2px solid #17302b;border-radius:14px}
+.bubble{padding:8px 12px;width:max-content;max-width:240px;overflow-wrap:anywhere}
+.bubble.alert{background:#ffe9a8;font-weight:600;cursor:pointer}
+.menu{padding:6px;width:206px}
+.menu header{display:flex;justify-content:space-between;gap:8px;padding:4px 8px 6px;font-weight:700}
+.menu header span:last-child{font-weight:400;color:#4d655f;white-space:nowrap}
+.menu button{display:block;width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit;padding:7px 8px;border-radius:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu button:hover{background:#dcebe3}
+.zzz,.heart{position:absolute;font-weight:700;font-size:18px;color:#fff;text-shadow:0 0 3px #17302b,0 0 3px #17302b;pointer-events:none;animation:up 1.6s ease-out forwards}
+.heart{color:#ff6f7d;font-size:26px}
+@keyframes up{to{transform:translateY(-38px);opacity:0}}
+[hidden]{display:none!important}
