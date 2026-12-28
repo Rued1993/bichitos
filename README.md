@@ -2,7 +2,13 @@
 
 Mascotas originales que viven en tu escritorio, evolucionan y te ayudan con tareas, recordatorios, pomodoro y atajos.
 
-**Descargar para Windows:** en [Releases](https://github.com/Rued1993/bichitos/releases/latest), archivo `Bichitos-2.2.0.exe`. No necesita instalación. No está firmado, por eso Windows puede mostrar un aviso.
+## Abrirlo en Windows
+1. Instala [Node.js LTS](https://nodejs.org).
+2. En esta página: **Code**, **Download ZIP**. Después, **Extraer todo**.
+3. Entra en la carpeta donde está `package.json`, escribe `cmd` en la barra de direcciones y pulsa Intro.
+4. Escribe `npm install` y, cuando termine, `npm start`.
+
+Para crear el `.exe`: `npm run dist`. Queda en la carpeta `dist`.
 
 ## Uso
 - **Clic** en una mascota: menú. **Arrastrar**: moverla o lanzarla.
